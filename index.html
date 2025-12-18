@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Százalék Kvíz – Szorzós Játék</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">%</div>
+      <div>
+        <div class="brand__title">Százalék Kvíz</div>
+        <div class="brand__subtitle">Válaszolj jól, nő az összeg. Bármikor kiszállhatsz.</div>
+      </div>
+    </div>
+
+    <button id="btnNewGame" class="btn btn--ghost" type="button" title="Új játék">
+      Új játék
+    </button>
+  </header>
+
+  <main class="container">
+    <section id="screenSetup" class="card card--large" aria-labelledby="setupTitle">
+      <h1 id="setupTitle">Kezdő összeg</h1>
+      <p class="muted">Adj meg egy összeget <strong>100</strong> és <strong>10&nbsp;000</strong> Ft között. Az első 5 kérdésnél 4 válaszlehetőség lesz, utána beírás.</p>
+
+      <div class="setup">
+        <div class="setup__row">
+          <label class="label" for="amount">Összeg (Ft)</label>
+          <div class="amountBox">
+            <input id="amount" class="input input--amount" type="number" min="100" max="10000" step="50" value="1000" inputmode="numeric" />
+            <span class="amountBox__suffix">Ft</span>
+          </div>
+        </div>
+
+        <div class="setup__row">
+          <label class="label" for="amountRange">Gyors beállítás</label>
+          <input id="amountRange" class="range" type="range" min="100" max="10000" step="50" value="1000" />
+          <div class="setup__rangeMeta">
+            <span>100 Ft</span>
+            <span>10 000 Ft</span>
+          </div>
+        </div>
+
+        <div class="setup__row setup__row--actions">
+          <button id="btnStart" class="btn btn--primary" type="button">Játék indítása</button>
+          <button id="btnHow" class="btn btn--secondary" type="button">Hogyan működik?</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenGame" class="card card--large hidden" aria-live="polite">
+      <div class="hud">
+        <div class="hud__item">
+          <div class="hud__label">Kérdés</div>
+          <div class="hud__value"><span id="qIndex">1</span> / <span id="qTotal">?</span></div>
+        </div>
+        <div class="hud__item">
+          <div class="hud__label">Szorzó</div>
+          <div class="hud__value"><span id="multiplier">1.10×</span></div>
+        </div>
+        <div class="hud__item hud__item--money">
+          <div class="hud__label">Jelenlegi összeg</div>
+          <div class="hud__value"><span id="money">1 000</span> Ft</div>
+        </div>
+      </div>
+
+      <div class="question">
+        <h2 id="questionText" class="question__title">Kérdés betöltése…</h2>
+        <p id="questionHint" class="muted question__hint"></p>
+        <p id="adminReveal" class="adminReveal hidden"></p>
+
+        <div id="answers" class="answers"></div>
+
+        <div id="afterAnswer" class="afterAnswer hidden">
+          <div id="feedback" class="feedback"></div>
+          <div class="afterAnswer__actions">
+            <button id="btnNext" class="btn btn--primary" type="button">Következő kérdés</button>
+            <button id="btnCashOut" class="btn btn--success" type="button">Kiszállok (kifizetés)</button>
+          </div>
+        </div>
+
+        <div id="inlineActions" class="inlineActions">
+          <button id="btnGiveUp" class="btn btn--ghost" type="button">Feladom</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dialog" class="dialog">
+    <div class="dialog__content">
+      <h3 id="dialogTitle">Cím</h3>
+      <p id="dialogBody" class="muted">Tartalom</p>
+      <div class="dialog__actions">
+        <button id="dialogClose" class="btn btn--primary" type="button">Rendben</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="adminDialog" class="dialog">
+    <div class="dialog__content">
+      <h3>Admin mód</h3>
+      <p class="muted">Add meg a jelszót az előre megadott helyes válaszok megjelenítéséhez.</p>
+
+      <div class="adminLogin">
+        <label class="label" for="adminPassword">Jelszó</label>
+        <input id="adminPassword" class="input adminLogin__input" type="password" placeholder="jelszó" autocomplete="off" />
+
+        <div class="dialog__actions adminLogin__actions">
+          <button id="adminCancel" class="btn btn--ghost" type="button">Mégse</button>
+          <button id="adminSubmit" class="btn btn--primary" type="button">Belépés</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <button id="btnAdmin" class="adminFab" type="button" title="Admin">Admin</button>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
